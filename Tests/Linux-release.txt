@@ -1,0 +1,114 @@
+PASS 1 invalid track art falls back to album
+PASS 2 artist fallback
+PASS 3 artwork address guard
+PASS 4 flac full release date
+flac Lead; Guest Electronic; Ambient 2023 1 Xiph, FlacMetadata
+PASS 5 flac embedded artists, subgenre, year and artwork
+PASS 6 mp3 full release date
+mp3 Lead; Guest Electronic; Ambient 2023 1 Id3v1, Id3v2
+PASS 7 mp3 embedded artists, subgenre, year and artwork
+PASS 8 m4a full release date
+m4a Lead; Guest Electronic; Ambient 2023 1 Apple
+PASS 9 m4a embedded artists, subgenre, year and artwork
+PASS 10 ogg full release date
+ogg Lead; Guest Electronic; Ambient 2023 1 Xiph
+PASS 11 ogg embedded artists, subgenre, year and artwork
+PASS 12 wav full release date
+wav Lead; Guest Electronic; Ambient 2023 1 Id3v2, RiffInfo, MovieId, DivX
+PASS 13 wav embedded artists, subgenre, year and artwork
+PASS 14 flac tags and duration
+PASS 15 mp3 tags and duration
+PASS 16 m4a tags and duration
+PASS 17 ogg tags and duration
+PASS 18 configuration roundtrip and schema
+PASS 19 unsafe paths
+PASS 20 URL normalization
+PASS 21 reject file URLs
+PASS 22 provider boundaries
+PASS 23 identity guard
+PASS 24 lossless ranking
+PASS 25 queue duplicates
+PASS 26 pause preserves partial
+PASS 27 restart retains progress
+Completed 
+PASS 28 ETag range resume and finalization
+PASS 29 embedded metadata
+PASS 30 automatic collection playlist on completion
+PASS 31 album playlist
+Completed Restarted from zero. Range unavailable or source changed.
+PASS 32 restart disclosed and collision avoided
+PASS 33 cancel cleanup
+Failed HTTP 403. Check permissions or use the final direct link.
+PASS 34 permanent failure
+Failed Unrecognized audio. HTML and protected responses are refused.
+PASS 35 corrupt response
+Completed 
+PASS 36 429 and Retry-After
+Completed 
+PASS 37 network recovery
+PASS 38 Lucida provider URL mapped to authorized collection
+PASS 39 Lucida search and ISRC
+Completed 
+PASS 40 Lucida getByUrl and getStream
+PASS 41 tag edit
+PASS 42 playlist repetition
+1 indexed or updated   ·   0 unreadable   ·   0 missing (hidden)
+PASS 43 scan and duplicate review
+PASS 44 future schedule
+Failed Free space below reserve
+PASS 45 disk reserve
+20k SQL + deserialize: 325 ms
+PASS 46 large library
+PASS 47 v1 backup and trigram backfill
+PASS 48 index update, literal symbols and Unicode
+PASS 49 persistent queue movement
+PASS 50 variant selection
+PASS 51 quality exclusion and alternatives
+PASS 52 mirror validation
+PASS 53 checksum mismatch rejection
+PASS 54 FLAC embedded artwork round trip
+PASS 55 organized copy integrity
+PASS 56 relative playlist import preserves repeats
+PASS 57 unindexed playlist target rejected
+PASS 58 organized copy refuses existing destination
+PASS 59 profile independent of launch directory
+PASS 60 fresh profile uses lucida-downloader
+PASS 61 existing Cadenza profile reused
+PASS 62 current settings take precedence
+PASS 63 default dark theme
+PASS 64 system preference survives restart
+PASS 65 simple default and system downloads
+PASS 66 persisted settings in a profile without SQLite
+PASS 67 per-track output survives restart
+PASS 68 verified flat Original
+PASS 69 verified flat MP3
+PASS 70 verified flat FLAC
+PASS 71 verified flat M4A
+PASS 72 verified flat WAV
+PASS 73 no index, subfolders, playlists or partials
+PASS 74 original PCM retained and tagged
+PASS 75 external move hides entry
+PASS 76 restored file returns
+PASS 77 external deletion and requeue after restart
+PASS 78 restore last good settings after truncated JSON
+PASS 79 reconcile published file after interruption
+PASS 80 quarantine corrupt job without losing other jobs
+PASS 81 conflicting file never adopted or deleted
+PASS 82 isolated Lucida cache reads
+PASS 83 bounded metadata cache
+PASS 84 cache reset
+PASS 85 metadata-only item cannot enter transfer queue
+PASS 86 search routing Spotify
+PASS 87 search routing YouTube Music
+PASS 88 search routing Apple Music
+PASS 89 search routing SoundCloud
+PASS 90 search routing TIDAL
+PASS 91 search routing Deezer
+PASS 92 search routing Qobuz
+PASS 93 reject lookalike service name
+PASS 94 active elapsed and ETA
+PASS 95 paused ETA suppressed
+PASS 96 crash log excludes message data
+PASS 97 clean shutdown marker removal
+10k warm queue snapshot calls: 29.39 ms, 0 bytes
+PASS 98 warm queue snapshots reuse ordering

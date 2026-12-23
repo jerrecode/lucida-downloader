@@ -1,12 +1,79 @@
-name: Release preflight
-on: push
+name: Build, verify and release
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  verify:
+  packages:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.405
-      - run: npm view node-win-x64@24.24.0 version
+      - run: sudo apt-get update && sudo apt-get install -y xvfb xdotool imagemagick nsis zip gcc-mingw-w64-x86-64 make build-essential xz-utils
+      - run: bash Packaging/build.sh
+      - name: Bundle source and corresponding codec archives
+        run: |
+          git archive --prefix=lucida-downloader-1.0.0/ HEAD | tar -xf - -C dist
+          mkdir -p dist/lucida-downloader-1.0.0/Packaging/sources
+          cp dist/cache/{ffmpeg.tar.xz,lame.tar.gz} dist/lucida-downloader-1.0.0/Packaging/sources/
+          cd dist
+          zip -qr lucida-downloader-1.0.0-source.zip lucida-downloader-1.0.0
+          sha256sum *.zip *.exe *.deb *.tar.gz > SHA256SUMS.txt
+      - run: xvfb-run -a dist/linux/lucida-downloader --smoke
+      - run: mkdir -p dist/recovery-test && xvfb-run -a -s "-screen 0 1280x800x24" python3 Tests/kill_recovery.py dist/linux/lucida-downloader dist/recovery-test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lucida-downloader
+          path: |
+            dist/*.exe
+            dist/*.zip
+            dist/*.deb
+            dist/*.tar.gz
+            dist/SHA256SUMS.txt
+  windows:
+    needs: packages
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: lucida-downloader
+      - shell: pwsh
+        run: |
+          function Invoke-Checked($exe,$options) {
+            $p = Start-Process $exe -ArgumentList $options -PassThru -Wait
+            if ($p.ExitCode -ne 0) { throw "Exit $($p.ExitCode)" }
+          }
+          Expand-Archive .\lucida-downloader-1.0.0-win-x64.zip -DestinationPath .\portable
+          Invoke-Checked .\portable\lucida-downloader.exe '--self-test'
+          Invoke-Checked .\portable\lucida-downloader.exe '--smoke'
+          Invoke-Checked .\lucida-downloader-1.0.0-win-x64-setup.exe '/S'
+          $dir = "$env:LOCALAPPDATA\Programs\lucida-downloader"
+          Invoke-Checked "$dir\lucida-downloader.exe" '--self-test'
+          Invoke-Checked "$dir\lucida-downloader.exe" '--smoke'
+          Invoke-Checked "$dir\Uninstall.exe" '/S'
+          Start-Sleep 3
+          if (Test-Path "$dir\lucida-downloader.exe") { throw 'uninstall incomplete' }
+  publish:
+    needs: [packages, windows]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: release-v1.0.0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lucida-downloader
+          path: release
+      - name: Publish the tested commit once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd release
+          sha256sum -c SHA256SUMS.txt
+          if gh release view v1.0.0 >/dev/null 2>&1; then exit 0; fi
+          gh release create v1.0.0 --target "$GITHUB_SHA" --title "lucida-downloader 1.0.0" --notes-file ../RELEASE.md --latest *.zip *.exe *.deb *.tar.gz SHA256SUMS.txt

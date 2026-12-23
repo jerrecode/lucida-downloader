@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <DefaultItemExcludes>$(DefaultItemExcludes);dist/**;Bridge/node_modules/**</DefaultItemExcludes>
+  <OutputType>WinExe</OutputType>
+  <RootNamespace>LucidaDownloader</RootNamespace>
+  <Product>lucida-downloader</Product>
+  <TargetFramework>net10.0</TargetFramework>
+  <ImplicitUsings>enable</ImplicitUsings>
+  <Nullable>enable</Nullable>
+  <RuntimeIdentifiers>linux-x64;win-x64</RuntimeIdentifiers>
+  <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  <Version>1.0.0</Version>
+  <ApplicationIcon>Packaging/icon.ico</ApplicationIcon>
+  <ApplicationManifest Condition="'$(RuntimeIdentifier)' == 'win-x64'">Packaging/windows.manifest</ApplicationManifest>
+ </PropertyGroup>
+ <ItemGroup>
+  <PackageReference Include="Avalonia.Desktop" Version="12.2.2"/>
+  <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2"/>
+  <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2"/>
+  <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2"/>
+  <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16"/>
+  <PackageReference Include="TagLibSharp" Version="2.3.0"/>
+  <Content Include="Tests/Audio/*;Bridge/*.mjs;Bridge/Lucida-LICENSE.md;Packaging/icon.png" CopyToOutputDirectory="PreserveNewest"/>
+ </ItemGroup>
+</Project>

@@ -1,0 +1,4 @@
+<Project>
+  <!-- Disable optional Avalonia build statistics. -->
+  <Target Name="AvaloniaStats" />
+</Project>

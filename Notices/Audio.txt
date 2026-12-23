@@ -1,0 +1,2 @@
+Tools/ffmpeg is a separate, replaceable command line program built from FFmpeg 8.1.4 and LAME 3.100 under the LGPL 2.1 or later. See LGPL-2.1 and LAME.txt. The companion lucida-downloader 1.0.0 source ZIP contains the exact upstream sources under Packaging/sources and the build recipe Packaging/codecs.sh. To modify and relink, replace the source archive, update Packaging/codecs.sha256, remove the corresponding build cache under dist/codecs, then run bash Packaging/codecs.sh. You can substitute your build in Tools.
+https://ffmpeg.org/ and https://lame.sourceforge.io/

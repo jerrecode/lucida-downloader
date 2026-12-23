@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=lucida-downloader
+Comment=Authorized music downloads and library manager
+Exec=/opt/lucida-downloader/lucida-downloader
+Icon=lucida-downloader
+Terminal=false
+Categories=AudioVideo;Audio;FileTransfer;

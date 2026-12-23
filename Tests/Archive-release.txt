@@ -1,0 +1,19 @@
+✔ original, derivative, encoding and duration (2.040531ms)
+✔ restricted item (0.4637ms)
+✔ wrong identifier (0.135124ms)
+✔ unverified license (0.123596ms)
+✔ private file (0.197729ms)
+✔ unsafe file name (0.229116ms)
+✔ missing checksum (0.129656ms)
+✔ file-specific restrictions (0.1389ms)
+✔ public routing and metadata isolation (5.124397ms)
+✔ untrusted catalog URL and oversized body refused (3.658344ms)
+✔ ordered credits and covers, full date, no signed URLs (1.090707ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.77149

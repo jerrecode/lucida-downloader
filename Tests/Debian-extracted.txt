@@ -1,0 +1,96 @@
+PASS 1 flac tags and duration
+PASS 2 mp3 tags and duration
+PASS 3 m4a tags and duration
+PASS 4 ogg tags and duration
+PASS 5 configuration roundtrip and schema
+PASS 6 unsafe paths
+PASS 7 URL normalization
+PASS 8 reject file URLs
+PASS 9 provider boundaries
+PASS 10 identity guard
+PASS 11 lossless ranking
+PASS 12 queue duplicates
+PASS 13 pause preserves partial
+PASS 14 restart retains progress
+Completed 
+PASS 15 ETag range resume and finalization
+PASS 16 embedded metadata
+PASS 17 automatic collection playlist on completion
+PASS 18 album playlist
+Completed Restarted from zero. Range unavailable or source changed.
+PASS 19 restart disclosed and collision avoided
+PASS 20 cancel cleanup
+Failed HTTP 403. Check permissions or use the final direct link.
+PASS 21 permanent failure
+Failed Unrecognized audio. HTML and protected responses are refused.
+PASS 22 corrupt response
+Completed 
+PASS 23 429 and Retry-After
+Completed 
+PASS 24 network recovery
+PASS 25 Lucida provider URL mapped to authorized collection
+PASS 26 Lucida search and ISRC
+Completed 
+PASS 27 Lucida getByUrl and getStream
+PASS 28 tag edit
+PASS 29 playlist repetition
+1 indexed or updated   ·   0 unreadable   ·   0 missing (hidden)
+PASS 30 scan and duplicate review
+PASS 31 future schedule
+Failed Free space below reserve
+PASS 32 disk reserve
+20k SQL + deserialize: 234 ms
+PASS 33 large library
+PASS 34 v1 backup and trigram backfill
+PASS 35 index update, literal symbols and Unicode
+PASS 36 persistent queue movement
+PASS 37 variant selection
+PASS 38 quality exclusion and alternatives
+PASS 39 mirror validation
+PASS 40 checksum mismatch rejection
+PASS 41 FLAC embedded artwork round trip
+PASS 42 organized copy integrity
+PASS 43 relative playlist import preserves repeats
+PASS 44 unindexed playlist target rejected
+PASS 45 organized copy refuses existing destination
+PASS 46 profile independent of launch directory
+PASS 47 fresh profile uses lucida-downloader
+PASS 48 existing Cadenza profile reused
+PASS 49 current settings take precedence
+PASS 50 default dark theme
+PASS 51 system preference survives restart
+PASS 52 simple default and system downloads
+PASS 53 persisted settings in a profile without SQLite
+PASS 54 per-track output survives restart
+PASS 55 verified flat Original
+PASS 56 verified flat MP3
+PASS 57 verified flat FLAC
+PASS 58 verified flat M4A
+PASS 59 verified flat WAV
+PASS 60 no index, subfolders, playlists or partials
+PASS 61 original untouched
+PASS 62 external move hides entry
+PASS 63 restored file returns
+PASS 64 external deletion and requeue after restart
+PASS 65 restore last good settings after truncated JSON
+PASS 66 reconcile published file after interruption
+PASS 67 quarantine corrupt job without losing other jobs
+PASS 68 conflicting file never adopted or deleted
+PASS 69 isolated Lucida cache reads
+PASS 70 bounded metadata cache
+PASS 71 cache reset
+PASS 72 metadata-only item cannot enter transfer queue
+PASS 73 search routing Spotify
+PASS 74 search routing YouTube Music
+PASS 75 search routing Apple Music
+PASS 76 search routing SoundCloud
+PASS 77 search routing TIDAL
+PASS 78 search routing Deezer
+PASS 79 search routing Qobuz
+PASS 80 reject lookalike service name
+PASS 81 active elapsed and ETA
+PASS 82 paused ETA suppressed
+PASS 83 crash log excludes message data
+PASS 84 clean shutdown marker removal
+10k warm queue snapshot calls: 14.40 ms, 0 bytes
+PASS 85 warm queue snapshots reuse ordering
