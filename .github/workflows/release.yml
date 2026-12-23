@@ -1,0 +1,12 @@
+name: Release preflight
+on: push
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.405
+      - run: npm view node-win-x64@24.24.0 version
